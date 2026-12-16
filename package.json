@@ -32,12 +32,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/quantcdn-templates/app-wordpress.git"
+    "url": "https://github.com/quivocal-public/app-wordpress.git"
   },
   "bugs": {
-    "url": "https://github.com/quantcdn-templates/app-wordpress/issues"
+    "url": "https://github.com/quivocal-public/app-wordpress/issues"
   },
-  "homepage": "https://github.com/quantcdn-templates/app-wordpress#readme",
+  "homepage": "https://github.com/quivocal-public/app-wordpress#readme",
   "devDependencies": {},
   "dependencies": {}
 } 

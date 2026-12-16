@@ -4,7 +4,7 @@ x-quant-labels:
 
 services:
   wordpress:
-    image: ghcr.io/quantcdn-templates/app-wordpress:latest
+    image: ghcr.io/quivocal-public/app-wordpress:latest
     build:
       context: ./
       dockerfile: Dockerfile

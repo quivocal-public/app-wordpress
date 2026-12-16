@@ -13,7 +13,7 @@ COPY .docker/quant/scripts/wordpress-core-update.sh /usr/local/bin/wordpress-cor
 RUN sh /usr/local/bin/wordpress-core-update.sh "${WORDPRESS_VERSION}" /usr/src/wordpress
 
 # Use our secure app-apache-php base image instead of vulnerable WordPress base
-FROM ghcr.io/quantcdn-templates/app-apache-php:${PHP_VERSION}
+FROM ghcr.io/quivocal-public/app-apache-php:${PHP_VERSION}
 
 # Always remove the default content provided by the base image.
 RUN rm -rf /var/www/html/* /var/www/html/.*  2>/dev/null || true

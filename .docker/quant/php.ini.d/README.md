@@ -4,7 +4,7 @@ This directory is for **custom PHP configuration files** that are specific to yo
 
 ## Important Note
 
-The base image (`ghcr.io/quantcdn-templates/app-apache-php`) already provides optimized PHP configuration including:
+The base image (`ghcr.io/quivocal-public/app-apache-php`) already provides optimized PHP configuration including:
 
 - Production-ready error reporting and logging
 - Optimized upload limits (128M upload, 150M post)

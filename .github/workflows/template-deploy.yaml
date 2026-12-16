@@ -1,4 +1,4 @@
-# Template-only deploy: runs in the quantcdn-templates org, never in customer repos.
+# Template-only deploy: runs in the quivocal-public org, never in customer repos.
 # It deploys this template into the shared 'templates' application and strips the
 # published image so the environment runs the ECR image built here.
 # This workflow is an example of how you can build and push this codebase to Quant Cloud.
@@ -25,7 +25,7 @@ env:
 
 jobs:
   build-and-push:
-    if: github.repository_owner == 'quantcdn-templates'
+    if: github.repository_owner == 'quivocal-public'
     runs-on: ${{ contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event_name) && vars.QUANT_RUNS_ON_ARM64 && fromJSON(vars.QUANT_RUNS_ON_ARM64) || vars.RUNNER_TYPE || 'ubuntu-latest' }}
 
     steps:
@@ -64,7 +64,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=app-wordpress
 
       - name: Use this build's image, not the published one
-        run: sed -i -E '/^\s*image:\s*ghcr\.io\/quantcdn-templates\//d' docker-compose.yml
+        run: sed -i -E '/^\s*image:\s*ghcr\.io\/quivocal-public\//d' docker-compose.yml
 
       - name: Translate docker-compose for Quant Cloud
         uses: quantcdn/quant-cloud-compose-action@v4

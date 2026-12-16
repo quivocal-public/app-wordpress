@@ -4,7 +4,7 @@ This directory is for **custom entrypoint scripts** that are specific to your Wo
 
 ## Important Note
 
-The base image (`ghcr.io/quantcdn-templates/app-apache-php`) already provides standard Quant integration features including:
+The base image (`ghcr.io/quivocal-public/app-apache-php`) already provides standard Quant integration features including:
 
 - SMTP relay configuration (`00-smtp-relay.sh`)
 - Lightweight SMTP setup (`00-ssmtp.sh`) 
