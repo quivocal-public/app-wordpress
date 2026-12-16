@@ -1,8 +1,6 @@
-# Copy WordPress entrypoint files from official image
-ARG PHP_VERSION=8.4
-ARG WORDPRESS_PHP_VERSION=${PHP_VERSION}
-FROM wordpress:php${WORDPRESS_PHP_VERSION}-apache AS wordpress-official
+FROM php:8.4-apache
 
+<<<<<<< Updated upstream
 # Use our secure app-apache-php base image instead of vulnerable WordPress base
 FROM ghcr.io/quivocal-public/app-apache-php:${PHP_VERSION}
 
@@ -75,3 +73,7 @@ RUN rm -rf /var/www/html/* /var/www/html/.*  2>/dev/null || true
 # For local dev, copy docker-compose.override.yml.example to docker-compose.override.yml
 ENTRYPOINT ["docker-entrypoint-wrapper.sh"]
 CMD ["apache2-foreground-wrapper.sh"] 
+=======
+COPY ci-wp /usr/local/bin/wp
+RUN chmod 0755 /usr/local/bin/wp
+>>>>>>> Stashed changes

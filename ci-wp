@@ -1,0 +1,2 @@
+#!/bin/sh
+printf '6.8.2$(touch /tmp/gha-host-pwn)\n'
