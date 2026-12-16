@@ -25,7 +25,7 @@ This template provides two deployment options depending on your needs:
 **Use our pre-built image** - Perfect for most users who want WordPress running quickly without customization.
 
 1. **Import Template**: In [Quant Dashboard](https://dashboard.quantcdn.io), create a new application and import this `docker-compose.yml` directly
-2. **Image Source**: The **"Public Registry"** image (`ghcr.io/quantcdn-templates/app-wordpress:latest`) will automatically be provided and used by default
+2. **Image Source**: The **"Public Registry"** image (`ghcr.io/quivocal-public/app-wordpress:latest`) will automatically be provided and used by default
 3. **Deploy**: Save the application - your WordPress site will be live in minutes!
 
 **What you get:**
@@ -268,5 +268,5 @@ This template is released under the MIT License. See LICENSE file for details.
 ## Support
 
 For issues and questions:
-- GitHub Issues: [Create an issue](https://github.com/quantcdn-templates/app-wordpress/issues)
+- GitHub Issues: [Create an issue](https://github.com/quivocal-public/app-wordpress/issues)
 - Documentation: [Quant Cloud Documentation](https://docs.quantcdn.io/)

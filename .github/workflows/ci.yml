@@ -3,7 +3,7 @@
 # If you wish to customize, you can fork this repository, make modifications, and then
 # use the "build-deploy.yaml" workflow to build and push your own images to Quant Cloud.
 #
-# NOTE: This workflow only runs for the quantcdn-templates organization.
+# NOTE: This workflow only runs for the quivocal-public organization.
 # If you've forked this repo, this workflow will be skipped automatically.
 name: Build and Publish WordPress Images
 
@@ -23,12 +23,12 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: quantcdn-templates/app-wordpress
+  IMAGE_NAME: quivocal-public/app-wordpress
 
 jobs:
   build:
-    # Only run for quantcdn-templates organization
-    if: github.repository_owner == 'quantcdn-templates'
+    # Only run for quivocal-public organization
+    if: github.repository_owner == 'quivocal-public'
     runs-on: ${{ vars.RUNNER_TYPE || 'ubuntu-latest' }}
     permissions:
       contents: read
@@ -164,10 +164,10 @@ jobs:
             WORDPRESS_PHP_VERSION=${{ steps.php-versions.outputs.wordpress_php_version }}
           cache-from: |
             type=gha,scope=php${{ matrix.php_version }}
-            type=registry,ref=ghcr.io/quantcdn-templates/app-wordpress:cache-php${{ matrix.php_version }}
+            type=registry,ref=ghcr.io/quivocal-public/app-wordpress:cache-php${{ matrix.php_version }}
           cache-to: |
             type=gha,mode=max,scope=php${{ matrix.php_version }}
-            type=registry,ref=ghcr.io/quantcdn-templates/app-wordpress:cache-php${{ matrix.php_version }},mode=max
+            type=registry,ref=ghcr.io/quivocal-public/app-wordpress:cache-php${{ matrix.php_version }},mode=max
 
       - name: Test container HTTP response
         if: github.event_name != 'pull_request'
@@ -198,7 +198,7 @@ jobs:
           echo "## WordPress Template Build Summary (PHP ${{ matrix.php_version }})" >> $GITHUB_STEP_SUMMARY
           echo "- **WordPress Version**: ${{ steps.versions.outputs.WORDPRESS_VERSION }}" >> $GITHUB_STEP_SUMMARY
           echo "- **PHP Version**: ${{ steps.versions.outputs.PHP_VERSION }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **Base Image**: \`ghcr.io/quantcdn-templates/app-apache-php:${{ matrix.php_version }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **Base Image**: \`ghcr.io/quivocal-public/app-apache-php:${{ matrix.php_version }}\`" >> $GITHUB_STEP_SUMMARY
           echo "- **Dockerfile**: \`Dockerfile\` (unified for all PHP versions)" >> $GITHUB_STEP_SUMMARY
           TAGS_DISPLAY="\`php${{ matrix.php_version }}\`, \`v${{ steps.versions.outputs.WORDPRESS_VERSION }}-php${{ matrix.php_version }}\`"
           if [ "${{ matrix.is_default }}" == "true" ]; then
